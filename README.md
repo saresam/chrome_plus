@@ -51,7 +51,7 @@ Use [Pitstop](https://github.com/Bush2021/pitstop) to set up Chrome and Chrome++
 
 ### Mouse gestures
 - Hold the right mouse button over a web page and draw a direction sequence; the 16 built-in gestures follow FlowMouse's defaults.
-- A plain right click still opens Chrome's usual context menu. Moving past the threshold turns the press into a gesture and suppresses the menu for that press; `Esc` cancels it.
+- A plain right click still opens Chrome's usual context menu. Moving past the threshold turns the press into a gesture and suppresses the menu for that press; `Esc` cancels it. An active gesture draws a blue trail over the page, clipped to the page area like FlowMouse's.
 - Remap, add, or disable gestures in the `[mousegesture]` section of `chrome++.ini` using `L`/`R`/`U`/`D` (or `←`/`→`/`↑`/`↓`) patterns with action names, `command:ID`, or `none`.
 - Tune the activation distance with `gesture_distance` (logical pixels, default 20) and disable the feature with `mouse_gesture=0`.
 

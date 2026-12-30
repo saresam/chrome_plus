@@ -131,6 +131,7 @@ add_library(chrome_plus SHARED
   src/debuglog.cc
   src/diagnostics.cc
   src/gesture.cc
+  src/gesturevisual.cc
   src/green.cc
   src/hijack.cc
   src/hooks.cc
@@ -185,6 +186,7 @@ endif()
 target_link_libraries(chrome_plus PRIVATE
   onecore
   propsys
+  gdiplus
   detours
 )
 

@@ -15,6 +15,7 @@
 #include "config.h"
 #include "debuglog.h"
 #include "gesture.h"
+#include "gesturevisual.h"
 #include "inputhook.h"
 #include "uia.h"
 
@@ -112,6 +113,7 @@ void ReleaseCaptureIfOwned() {
 }
 
 void ResetGesture() {
+  EndGestureTrail();
   gesture.tracking = false;
   gesture.active = false;
   gesture.cancelled = false;
@@ -275,8 +277,8 @@ bool GestureMouseHandler(WPARAM wParam, LPARAM lParam) {
         return false;
       }
 
-      const double scale =
-          static_cast<double>(WindowDpi(content)) / kDefaultDpi;
+      const int dpi = WindowDpi(content);
+      const double scale = static_cast<double>(dpi) / kDefaultDpi;
       gesture.tracking = true;
       gesture.active = false;
       gesture.cancelled = false;
@@ -288,6 +290,7 @@ bool GestureMouseHandler(WPARAM wParam, LPARAM lParam) {
           GestureRecognizer(config.gesture_distance * scale,
                             kLongGestureMultiplier, kMaxThreshold * scale);
       gesture.recognizer.Start(pt.x, pt.y);
+      StartGestureTrail(root, content, dpi, pt);
       DebugLog(L"Mouse gesture at {}: right button on page", PointText(pt));
       // Swallow the press: Chrome sees neither half of a gesture, so its own
       // pressed state and page context menu never get out of step. A plain
@@ -310,9 +313,11 @@ bool GestureMouseHandler(WPARAM wParam, LPARAM lParam) {
         return false;
       }
       const GestureMove move = gesture.recognizer.Move(pt.x, pt.y);
+      AddGestureTrailPoint(pt);
       if (move.activated) {
         gesture.active = true;
         gesture.replay_on_release = false;
+        ShowGestureTrail();
         DebugLog(L"Mouse gesture at {}: started, {}", PointText(pt),
                  GesturePatternText(move.pattern));
       } else if (move.direction_changed) {
@@ -375,6 +380,7 @@ bool GestureMouseHandler(WPARAM wParam, LPARAM lParam) {
         } else {
           swallow_middle_up = true;
         }
+        EndGestureTrail();
         DebugLog(L"Mouse gesture at {}: cancelled by another button",
                  PointText(pt));
         return true;
@@ -386,6 +392,7 @@ bool GestureMouseHandler(WPARAM wParam, LPARAM lParam) {
         gesture.cancelled = true;
         gesture.replay_on_release = false;
       }
+      EndGestureTrail();
       return false;
     }
 
@@ -426,6 +433,7 @@ bool GestureKeyboardHandler(WPARAM wParam, LPARAM lParam) {
       gesture.replay_on_release = !active;
       DebugLog(L"Mouse gesture: cancelled with Esc");
     }
+    EndGestureTrail();
     return active;
   }
   // Leaving Chrome (Alt+Tab and the like) drops the capture; forget the press
@@ -459,5 +467,6 @@ void CancelMouseGestureForWheel() {
   }
   gesture.cancelled = true;
   gesture.replay_on_release = false;
+  EndGestureTrail();
   DebugLog(L"Mouse gesture: cancelled by a wheel tab switch");
 }
