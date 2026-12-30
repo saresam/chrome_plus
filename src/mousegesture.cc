@@ -302,9 +302,13 @@ bool GestureMouseHandler(WPARAM wParam, LPARAM lParam) {
       if (!gesture.tracking) {
         return false;
       }
-      // Capture or the release was lost (window switched, other capture):
-      // forget the press instead of acting on a stale trail later.
-      if (::GetCapture() != gesture.content || !IsPressed(VK_RBUTTON)) {
+      // Capture was taken by another window (window switched, another
+      // capture): forget the press instead of acting on a stale trail later.
+      // Do not check GetAsyncKeyState(VK_RBUTTON) here: a thread hook can run
+      // after the button was physically released, so a fast drag would drop
+      // the gesture before its queued WM_RBUTTONUP arrived, letting that up
+      // reach Chrome and open the context menu intermittently.
+      if (::GetCapture() != gesture.content) {
         ReleaseCaptureIfOwned();
         ResetGesture();
         return false;
