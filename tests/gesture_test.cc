@@ -190,7 +190,7 @@ TEST(GestureBindingTest, AppliesOverridesAndAddsGestures) {
       {L"LUR", L"command:35023"},
       {L"XYZ", L"back"},
       {L"R", L"not-an-action"},
-      {L"UP", L"zoom-in"},
+      {L"RUL", L"zoom-in"},
   };
   const std::vector<GestureBinding> bindings = BuildGestureBindings(overrides);
   EXPECT_EQ(bindings.size(), 17u);
@@ -213,9 +213,10 @@ TEST(GestureBindingTest, AppliesOverridesAndAddsGestures) {
   EXPECT_EQ(r->action, GestureAction::kForward);
   EXPECT_EQ(r->command_id, 33001);
 
-  const GestureBinding* up = FindGestureBinding(bindings, "UP");
-  ASSERT_NE(up, nullptr);
-  EXPECT_EQ(up->action, GestureAction::kZoomIn);
+  const GestureBinding* zoom = FindGestureBinding(bindings, "RUL");
+  ASSERT_NE(zoom, nullptr);
+  EXPECT_EQ(zoom->action, GestureAction::kZoomIn);
+  EXPECT_EQ(zoom->command_id, 38001);
 }
 
 TEST(GestureBindingTest, NamesBindingsForLogs) {
