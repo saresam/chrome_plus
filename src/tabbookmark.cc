@@ -13,6 +13,7 @@
 #include "debuglog.h"
 #include "hovertab.h"
 #include "inputhook.h"
+#include "mousegesture.h"
 #include "postkey.h"
 #include "tabstrip.h"
 #include "uia.h"
@@ -178,8 +179,11 @@ bool HandleMouseWheel(LPARAM lParam, const MOUSEHOOKSTRUCT* pmouse) {
     if (notches != 0) {
       SuspendHover(pmouse->pt);
       // Only a switch with the right button held keeps its menu closed (#198).
-      if (IsKeyPressed(VK_RBUTTON)) {
+      // A right-button press swallowed by the mouse gesture handler never
+      // reaches `right_press`, so hand that press over to the gesture handler.
+      if (IsKeyPressed(VK_RBUTTON) || IsMouseGestureHeld()) {
         right_press.done = kAfterWheel;
+        CancelMouseGestureForWheel();
       }
     }
     const std::wstring_view direction = notches > 0 ? L"previous" : L"next";
@@ -192,7 +196,8 @@ bool HandleMouseWheel(LPARAM lParam, const MOUSEHOOKSTRUCT* pmouse) {
   };
 
   // If it is used to switch tabs when the right button is held.
-  if (config.wheel_tab_when_press_rbutton && IsKeyPressed(VK_RBUTTON)) {
+  if (config.wheel_tab_when_press_rbutton &&
+      (IsKeyPressed(VK_RBUTTON) || IsMouseGestureHeld())) {
     if (const HWND window = GetTopWnd(GetFocus())) {
       return switch_tabs(window, L"with the right button held");
     }

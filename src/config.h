@@ -24,6 +24,8 @@ struct Config {
       GetIniBool(L"general", L"suppress_false_upgrade_notification", false);
   bool managed_updates = GetIniBool(L"general", L"managed_updates", false);
   bool debug_log = GetIniBool(L"general", L"debug_log", false);
+  bool mouse_gesture = GetIniBool(L"general", L"mouse_gesture", true);
+  int gesture_distance = ReadGestureDistance();
 
   bool keep_last_tab = GetIniBool(L"tabs", L"keep_last_tab", true);
   bool double_click_close = GetIniBool(L"tabs", L"double_click_close", true);
@@ -39,14 +41,17 @@ struct Config {
   std::vector<std::wstring> new_tab_disable_name = ReadNewTabNames();
 
   std::vector<IniEntry> keymapping = ReadKeyMappings();
+  std::vector<IniEntry> mousegesture = ReadMouseGestureMappings();
 
  private:
   static std::wstring ReadCommandLine();
   static std::optional<std::wstring> ReadDir(const wchar_t* key,
                                              const wchar_t* default_name);
   static int ReadHoverTabDelay();
+  static int ReadGestureDistance();
   static std::vector<std::wstring> ReadNewTabNames();
   static std::vector<IniEntry> ReadKeyMappings();
+  static std::vector<IniEntry> ReadMouseGestureMappings();
 };
 
 extern const Config config;

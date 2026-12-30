@@ -20,6 +20,7 @@
 #include "hotkey.h"
 #include "inputhook.h"
 #include "keymapping.h"
+#include "mousegesture.h"
 #include "policies.h"
 #include "portable.h"
 #include "tabbookmark.h"
@@ -106,6 +107,9 @@ void ChromePlus() {
 
   // Enhancement of the address bar, tab, and bookmark.
   TabBookmark();
+
+  // Right-button mouse gestures over web content.
+  MouseGesture();
 
   // Install input hooks (must be called after all handlers are registered).
   InstallInputHooks();

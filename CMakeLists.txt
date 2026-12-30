@@ -130,6 +130,7 @@ add_library(chrome_plus SHARED
   src/config.cc
   src/debuglog.cc
   src/diagnostics.cc
+  src/gesture.cc
   src/green.cc
   src/hijack.cc
   src/hooks.cc
@@ -140,6 +141,7 @@ add_library(chrome_plus SHARED
   src/keycombo.cc
   src/keymapping.cc
   src/localepak.cc
+  src/mousegesture.cc
   src/policies.cc
   src/portable.cc
   src/postkey.cc
@@ -218,12 +220,14 @@ set_property(TARGET gtest gtest_main PROPERTY COMPILE_OPTIONS "")
 
 add_executable(chrome_plus_tests EXCLUDE_FROM_ALL
   src/command_line.cc
+  src/gesture.cc
   src/keycombo.cc
   src/localepak.cc
   src/tabstrip.cc
   src/utils.cc
   tests/appid_test.cc
   tests/command_line_test.cc
+  tests/gesture_test.cc
   tests/keycombo_test.cc
   tests/localepak_test.cc
   tests/tabstrip_test.cc
@@ -265,6 +269,7 @@ add_executable(chrome_plus_interactive_tests EXCLUDE_FROM_ALL
   tests/interactive/chrome_ui.cc
   tests/interactive/interactive_test.cc
   tests/interactive/keys_interactivetest.cc
+  tests/interactive/mousegesture_interactivetest.cc
   tests/interactive/open_in_new_tab_interactivetest.cc
   tests/interactive/page_interactivetest.cc
   tests/interactive/policies_interactivetest.cc

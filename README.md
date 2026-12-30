@@ -49,6 +49,23 @@ Use [Pitstop](https://github.com/Bush2021/pitstop) to set up Chrome and Chrome++
 - Configure a translate hotkey.
 - Remap hotkeys to other key combinations or Chrome command IDs through `keymapping`.
 
+### Mouse gestures
+- Hold the right mouse button over a web page and draw a direction sequence; the 16 built-in gestures follow FlowMouse's defaults.
+- A plain right click still opens Chrome's usual context menu. Moving past the threshold turns the press into a gesture and suppresses the menu for that press; `Esc` cancels it.
+- Remap, add, or disable gestures in the `[mousegesture]` section of `chrome++.ini` using `L`/`R`/`U`/`D` (or `←`/`→`/`↑`/`↓`) patterns with action names, `command:ID`, or `none`.
+- Tune the activation distance with `gesture_distance` (logical pixels, default 20) and disable the feature with `mouse_gesture=0`.
+
+| Gesture | Action | Gesture | Action |
+|:---:|:---|:---:|:---|
+| `←` | Back | `→` | Forward |
+| `↑` | Scroll up | `↓` | Scroll down |
+| `↑←` | Switch to the left tab | `↑→` | Switch to the right tab |
+| `→↑` | New tab | `→↓` | Refresh |
+| `↓←` | Stop loading | `↓→` | Close tab |
+| `←↑` | Restore closed tab | `←↓` | Close all tabs |
+| `↑↓` | Scroll to bottom | `↓↑` | Scroll to top |
+| `←→` | Close tab | `→←` | Restore closed tab |
+
 ### Portable deployment and startup behavior
 - Override `data_dir` and `cache_dir` for portable use.
 - Append Chromium switches through `command_line`.

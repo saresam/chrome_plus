@@ -58,8 +58,25 @@ std::vector<std::wstring> Config::ReadNewTabNames() {
                      L"\"");
 }
 
+int Config::ReadGestureDistance() {
+  constexpr int kDefaultDistance = 20;
+  constexpr int kMinDistance = 5;
+  constexpr int kMaxDistance = 200;
+  const int distance =
+      GetIniInt(L"general", L"gesture_distance", kDefaultDistance);
+  return distance < kMinDistance || distance > kMaxDistance ? kDefaultDistance
+                                                             : distance;
+}
+
 std::vector<IniEntry> Config::ReadKeyMappings() {
   std::vector<IniEntry> mappings = GetIniSection(L"keymapping");
+  std::erase_if(mappings,
+                [](const IniEntry& mapping) { return mapping.second.empty(); });
+  return mappings;
+}
+
+std::vector<IniEntry> Config::ReadMouseGestureMappings() {
+  std::vector<IniEntry> mappings = GetIniSection(L"mousegesture");
   std::erase_if(mappings,
                 [](const IniEntry& mapping) { return mapping.second.empty(); });
   return mappings;
