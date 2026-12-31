@@ -60,9 +60,9 @@ Use [Pitstop](https://github.com/Bush2021/pitstop) to set up Chrome and Chrome++
 | `↓` | Scroll down | `↓↑` | Scroll to top of page |
 | `←` | Back | `→↑` | Open new tab |
 | `→` | Forward | `→↓` | Refresh (reload) |
-| `↑←` | Switch to the left or above tab | `←↓` | Close all tabs |
-| `↑→` | Switch to the right or below tab | `↓←` | Stop loading |
-| `←↑` | Reopen the recently closed tab | | |
+| `↑←` | Switch to the left or above tab | `←↑` | Close all tabs |
+| `↑→` | Switch to the right or below tab | `←↓` | Stop loading |
+| `↓←` | Reopen the recently closed tab | | |
 | `↓→` | Close current tab | | |
 | `→←` | Reopen the recently closed tab | | |
 | `←→` | Close current tab | | |

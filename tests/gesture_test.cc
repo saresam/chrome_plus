@@ -105,7 +105,7 @@ TEST(GestureRecognizerTest, ResetStartsOver) {
   EXPECT_EQ(move.pattern, "D");
 }
 
-TEST(GestureBindingTest, DefaultsAreFlowMousesSixteenGestures) {
+TEST(GestureBindingTest, DefaultsAreTheSixteenBuiltInGestures) {
   const std::vector<GestureBinding> bindings = DefaultGestureBindings();
   ASSERT_EQ(bindings.size(), 16u);
   const std::pair<std::string_view, GestureAction> expected[] = {
@@ -117,10 +117,10 @@ TEST(GestureBindingTest, DefaultsAreFlowMousesSixteenGestures) {
       {"UR", GestureAction::kSwitchRightTab},
       {"RU", GestureAction::kNewTab},
       {"RD", GestureAction::kRefresh},
-      {"DL", GestureAction::kStopLoading},
+      {"DL", GestureAction::kRestoreTab},
       {"DR", GestureAction::kCloseTab},
-      {"LU", GestureAction::kRestoreTab},
-      {"LD", GestureAction::kCloseAllTabs},
+      {"LU", GestureAction::kCloseAllTabs},
+      {"LD", GestureAction::kStopLoading},
       {"UD", GestureAction::kScrollToBottom},
       {"DU", GestureAction::kScrollToTop},
       {"LR", GestureAction::kCloseTab},
@@ -135,6 +135,9 @@ TEST(GestureBindingTest, DefaultsAreFlowMousesSixteenGestures) {
   EXPECT_EQ(FindGestureBinding(bindings, "DR")->command_id, 34015);
   EXPECT_EQ(FindGestureBinding(bindings, "RD")->command_id, 33002);
   EXPECT_EQ(FindGestureBinding(bindings, "RU")->command_id, 34014);
+  EXPECT_EQ(FindGestureBinding(bindings, "DL")->command_id, 34028);
+  EXPECT_EQ(FindGestureBinding(bindings, "LD")->command_id, 33006);
+  EXPECT_EQ(FindGestureBinding(bindings, "LU")->command_id, 0);
 }
 
 TEST(GestureBindingTest, ReadsPatternLettersAndArrows) {

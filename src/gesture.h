@@ -124,7 +124,7 @@ std::optional<std::string> ParseGesturePattern(std::wstring_view text);
 std::optional<GestureBinding> ParseGestureBinding(std::wstring_view pattern,
                                                   std::wstring_view action);
 
-// FlowMouse's 16 default gestures.
+// The 16 built-in default gestures.
 std::vector<GestureBinding> DefaultGestureBindings();
 
 // The defaults with [mousegesture] entries applied in order. `pattern=none`

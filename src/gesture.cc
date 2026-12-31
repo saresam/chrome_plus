@@ -338,10 +338,10 @@ std::optional<GestureBinding> ParseGestureBinding(std::wstring_view pattern,
 }
 
 std::vector<GestureBinding> DefaultGestureBindings() {
-  // FlowMouse's DEFAULT_GESTURES:
+  // The 16 built-in gestures:
   //   ← back, → forward, ↑ scrollUp, ↓ scrollDown,
   //   ↑← switchLeftTab, ↑→ switchRightTab, →↑ newTab, →↓ refresh,
-  //   ↓← stopLoading, ↓→ closeTab, ←↑ restoreTab, ←↓ closeAllTabs,
+  //   ↓← restoreTab, ↓→ closeTab, ←↑ closeAllTabs, ←↓ stopLoading,
   //   ↑↓ scrollToBottom, ↓↑ scrollToTop, ←→ closeTab, →← restoreTab.
   return {
       BindingFor("L", GestureAction::kBack),
@@ -352,10 +352,10 @@ std::vector<GestureBinding> DefaultGestureBindings() {
       BindingFor("UR", GestureAction::kSwitchRightTab),
       BindingFor("RU", GestureAction::kNewTab),
       BindingFor("RD", GestureAction::kRefresh),
-      BindingFor("DL", GestureAction::kStopLoading),
+      BindingFor("DL", GestureAction::kRestoreTab),
       BindingFor("DR", GestureAction::kCloseTab),
-      BindingFor("LU", GestureAction::kRestoreTab),
-      BindingFor("LD", GestureAction::kCloseAllTabs),
+      BindingFor("LU", GestureAction::kCloseAllTabs),
+      BindingFor("LD", GestureAction::kStopLoading),
       BindingFor("UD", GestureAction::kScrollToBottom),
       BindingFor("DU", GestureAction::kScrollToTop),
       BindingFor("LR", GestureAction::kCloseTab),
