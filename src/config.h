@@ -31,8 +31,6 @@ struct Config {
   bool double_click_close = GetIniBool(L"tabs", L"double_click_close", true);
   bool right_click_close = GetIniBool(L"tabs", L"right_click_close", false);
   bool wheel_tab = GetIniBool(L"tabs", L"wheel_tab", true);
-  bool wheel_tab_when_press_rbutton =
-      GetIniBool(L"tabs", L"wheel_tab_when_press_rbutton", true);
   bool hover_tab = GetIniBool(L"tabs", L"hover_tab", false);
   int hover_tab_delay = ReadHoverTabDelay();
   int open_url_new_tab = GetIniInt(L"tabs", L"open_url_new_tab", 0);

@@ -415,8 +415,8 @@ bool GestureMouseHandler(WPARAM wParam, LPARAM lParam) {
       return false;
 
     default:
-      // The wheel is left to `wheel_tab_when_press_rbutton`. That handler calls
-      // CancelMouseGestureForWheel when it actually switches tabs.
+      // Only the right button starts gestures. Wheel and other buttons stay
+      // with Chrome and the tab-strip wheel feature.
       return false;
   }
 }
@@ -459,18 +459,4 @@ void MouseGesture() {
   DebugLog(L"Mouse gestures: {} bindings", bindings.size());
   RegisterMouseHandler(GestureMouseHandler, HandlerPriority::kHigh);
   RegisterKeyboardHandler(GestureKeyboardHandler, HandlerPriority::kHighest);
-}
-
-bool IsMouseGestureHeld() {
-  return gesture.tracking;
-}
-
-void CancelMouseGestureForWheel() {
-  if (!gesture.tracking) {
-    return;
-  }
-  gesture.cancelled = true;
-  gesture.replay_on_release = false;
-  EndGestureTrail();
-  DebugLog(L"Mouse gesture: cancelled by a wheel tab switch");
 }

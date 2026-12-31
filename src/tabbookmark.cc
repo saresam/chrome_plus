@@ -13,7 +13,6 @@
 #include "debuglog.h"
 #include "hovertab.h"
 #include "inputhook.h"
-#include "mousegesture.h"
 #include "postkey.h"
 #include "tabstrip.h"
 #include "uia.h"
@@ -22,8 +21,6 @@ namespace {
 
 // Why Chrome doesn't get the rest of a press.
 constexpr std::wstring_view kAfterClose = L"the tab close";
-constexpr std::wstring_view kAfterWheel =
-    L"the wheel tab switch, so no context menu";
 
 // A press of a mouse button, from the button going down until it next goes
 // down. That starts a new press over the title bar too: messages swallowed past
@@ -161,9 +158,9 @@ int TakeWheelNotches(int delta) {
   return notches;
 }
 
-// Use the mouse wheel to switch tabs
+// Use the mouse wheel over the tab strip to switch tabs.
 bool HandleMouseWheel(LPARAM lParam, const MOUSEHOOKSTRUCT* pmouse) {
-  if (!config.wheel_tab && !config.wheel_tab_when_press_rbutton) {
+  if (!config.wheel_tab) {
     return false;
   }
 
@@ -178,13 +175,6 @@ bool HandleMouseWheel(LPARAM lParam, const MOUSEHOOKSTRUCT* pmouse) {
     }
     if (notches != 0) {
       SuspendHover(pmouse->pt);
-      // Only a switch with the right button held keeps its menu closed (#198).
-      // A right-button press swallowed by the mouse gesture handler never
-      // reaches `right_press`, so hand that press over to the gesture handler.
-      if (IsKeyPressed(VK_RBUTTON) || IsMouseGestureHeld()) {
-        right_press.done = kAfterWheel;
-        CancelMouseGestureForWheel();
-      }
     }
     const std::wstring_view direction = notches > 0 ? L"previous" : L"next";
     if (notches != 0 && IsDebugLogEnabled() &&
@@ -195,24 +185,15 @@ bool HandleMouseWheel(LPARAM lParam, const MOUSEHOOKSTRUCT* pmouse) {
     return true;
   };
 
-  // If it is used to switch tabs when the right button is held.
-  if (config.wheel_tab_when_press_rbutton &&
-      (IsKeyPressed(VK_RBUTTON) || IsMouseGestureHeld())) {
-    if (const HWND window = GetTopWnd(GetFocus())) {
-      return switch_tabs(window, L"with the right button held");
-    }
+  // Holding the right button and turning the wheel is not a gesture here: only
+  // the right-button drag gestures exist. The wheel remains a tab-strip
+  // feature when the cursor is over the tab bar.
+  if (IsOnTabBar(pmouse->pt)) {
+    // The wheel also turns over a window that isn't in front.
+    return switch_tabs(GetChromeRootWindowAt(pmouse->pt), L"on the tab strip");
   }
-
-  // If the mouse wheel is used to switch tabs when the mouse is on the tab bar.
-  if (config.wheel_tab) {
-    if (IsOnTabBar(pmouse->pt)) {
-      // The wheel also turns over a window that isn't in front.
-      return switch_tabs(GetChromeRootWindowAt(pmouse->pt),
-                         L"on the tab strip");
-    }
-    if (IsDebugLogEnabled() && IsNewWheelOutcome(L"passed")) {
-      LogPassedGesture(L"Wheel", pmouse->pt, L"not on the tab strip");
-    }
+  if (IsDebugLogEnabled() && IsNewWheelOutcome(L"passed")) {
+    LogPassedGesture(L"Wheel", pmouse->pt, L"not on the tab strip");
   }
 
   return false;

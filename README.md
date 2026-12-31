@@ -39,7 +39,6 @@ Use [Pitstop](https://github.com/Bush2021/pitstop) to set up Chrome and Chrome++
 - Right-click to close tabs, with `Shift` preserving the original menu.
 - Keep the last tab from closing the browser window.
 - Switch tabs with the mouse wheel over the tab strip.
-- Switch tabs with the mouse wheel while holding the right mouse button.
 - Activate a tab by resting the cursor on it.
 - Open omnibox input or bookmarks in a new tab.
 - Control new-tab detection through `new_tab_disable` and `new_tab_disable_name`.
@@ -50,21 +49,23 @@ Use [Pitstop](https://github.com/Bush2021/pitstop) to set up Chrome and Chrome++
 - Remap hotkeys to other key combinations or Chrome command IDs through `keymapping`.
 
 ### Mouse gestures
-- Hold the right mouse button over a web page and draw a direction sequence; the 16 built-in gestures follow FlowMouse's defaults.
+- Hold the right mouse button over a web page and draw a direction sequence; only right-button drag gestures are supported (there are no wheel or chord gestures). The 16 built-in gestures and their default actions follow the table below.
 - A plain right click still opens Chrome's usual context menu. Moving past the threshold turns the press into a gesture and suppresses the menu for that press; `Esc` cancels it. An active gesture draws a blue trail over the page, clipped to the page area like FlowMouse's.
 - Remap, add, or disable gestures in the `[mousegesture]` section of `chrome++.ini` using `L`/`R`/`U`/`D` (or `←`/`→`/`↑`/`↓`) patterns with action names, `command:ID`, or `none`.
 - Tune the activation distance with `gesture_distance` (logical pixels, default 20) and disable the feature with `mouse_gesture=0`.
 
 | Gesture | Action | Gesture | Action |
 |:---:|:---|:---:|:---|
-| `←` | Back | `→` | Forward |
-| `↑` | Scroll up | `↓` | Scroll down |
-| `↑←` | Switch to the left tab | `↑→` | Switch to the right tab |
-| `→↑` | New tab | `→↓` | Refresh |
-| `↓←` | Stop loading | `↓→` | Close tab |
-| `←↑` | Restore closed tab | `←↓` | Close all tabs |
-| `↑↓` | Scroll to bottom | `↓↑` | Scroll to top |
-| `←→` | Close tab | `→←` | Restore closed tab |
+| `↑` | Scroll up | `↑↓` | Scroll to bottom of page |
+| `↓` | Scroll down | `↓↑` | Scroll to top of page |
+| `←` | Back | `→↑` | Open new tab |
+| `→` | Forward | `→↓` | Refresh (reload) |
+| `↑←` | Switch to the left or above tab | `←↓` | Close all tabs |
+| `↑→` | Switch to the right or below tab | `↓←` | Stop loading |
+| `←↑` | Reopen the recently closed tab | | |
+| `↓→` | Close current tab | | |
+| `→←` | Reopen the recently closed tab | | |
+| `←→` | Close current tab | | |
 
 ### Portable deployment and startup behavior
 - Override `data_dir` and `cache_dir` for portable use.
